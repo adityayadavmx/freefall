@@ -156,6 +156,15 @@ import Testing
         for cli in AgentCLI.allCases {
             if case .provider(let p) = cli.route { #expect(BrainLaunch.providers.contains { $0.name == p }) }
             if case .manual(let p) = cli.route { #expect(BrainLaunch.provider(named: p).keyAccount != nil) }
-        }
-    }
-}
+        
+    
+    # extract to a folder you control
+Expand-Archive .\deskdive-x86_64-pc-windows-msvc.zip -DestinationPath .\deskdive -Force
+
+# put the binary on your PATH (one-time, run as your normal user)
+$bin = Join-Path (Get-Location) "deskdive\deskdive.exe"
+$current = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($current -notlike "*$bin*") {
+  [Environment]::SetEnvironmentVariable("Path", "$current;$bin", "User")
+}    .\install.ps1
+/deskdive doctor --json
